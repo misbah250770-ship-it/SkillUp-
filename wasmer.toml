@@ -1,0 +1,18 @@
+[package]
+name = "misbah250770/skillup-portal"
+version = "1.0.0"
+description = "SkillUp - Portal Edukasi Interaktif Berbasis Web (Laravel + SQLite)"
+
+[dependencies]
+"php/php" = "=8.3.4"
+
+[fs]
+"/app/" = "."
+
+[[command]]
+name = "run"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-t", "/app/public", "-S", "localhost:8080"]

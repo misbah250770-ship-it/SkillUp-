@@ -1,0 +1,21 @@
+kind: wasmer.io/App.v0
+owner: misbah250770
+name: skillup-portal
+package: .
+
+env:
+  APP_NAME: SkillUp
+  APP_ENV: production
+  APP_KEY: base64:qU9dLp+OVKl5A+yW/4qYlFWAIAuun04o7KP+kB4019E=
+  APP_DEBUG: "false"
+  APP_URL: https://skillup-portal.wasmer.app
+  APP_LOCALE: id
+  APP_FALLBACK_LOCALE: id
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: sqlite
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: sync
+
+cdn_cache:
+  enabled: false

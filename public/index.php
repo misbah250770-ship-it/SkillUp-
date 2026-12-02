@@ -7,10 +7,12 @@ define('LARAVEL_START', microtime(true));
 
 // Ensure SQLite database is writable in read-only or ephemeral WASI environments (e.g. Wasmer Edge)
 $bundledDb = dirname(__DIR__) . '/database/database.sqlite';
-if (file_exists($bundledDb) && (!is_writable($bundledDb) || !is_writable(dirname($bundledDb)))) {
+$snapshotDb = dirname(__DIR__) . '/database/seed_snapshot.db';
+$sourceDb = file_exists($bundledDb) ? $bundledDb : (file_exists($snapshotDb) ? $snapshotDb : null);
+if ($sourceDb !== null && (!file_exists($bundledDb) || !is_writable($bundledDb) || !is_writable(dirname($bundledDb)))) {
     $runtimeDb = sys_get_temp_dir() . '/skillup_runtime.sqlite';
     if (!file_exists($runtimeDb) || filesize($runtimeDb) === 0) {
-        @copy($bundledDb, $runtimeDb);
+        @copy($sourceDb, $runtimeDb);
         @chmod($runtimeDb, 0666);
     }
     if (file_exists($runtimeDb)) {

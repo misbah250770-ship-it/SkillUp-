@@ -8,6 +8,7 @@
 /.zed
 /node_modules
 /tests
+/public/storage
 /.env
 /.env.backup
 /.env.production
@@ -18,4 +19,5 @@
 !/storage/framework/cache/data/.gitignore
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
+!/database/database.sqlite
 *.webc

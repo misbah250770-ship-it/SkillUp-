@@ -8,6 +8,7 @@
 /.zed
 /node_modules
 /tests
+/docs
 /public/storage
 /.env
 /.env.backup
